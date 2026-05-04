@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 import pandas as pd
 
 
-def sorted_list_of_unique_elements(x: list | pd.Series):
+def sorted_list_of_unique_elements(x: list | pd.Series) -> list:
     """
     Return a sorted list of unique elements from input
 
@@ -23,6 +23,23 @@ def sorted_list_of_unique_elements(x: list | pd.Series):
     else:
         raise TypeError("Input must be list or pandas.Series")
     return list(s.sort_values().unique())
+
+
+def sorted_set_of_unique_elements(x: list | pd.Series) -> set:
+    """
+    Return a sorted set of unique elements from input
+
+    :param x: Input list or pandas Series
+    :return: Sorted set of unique elements
+    :raises TypeError: If input is not a list or pandas Series
+    """
+    if isinstance(x, list):
+        s = pd.Series(x)
+    elif isinstance(x, pd.Series):
+        s = x
+    else:
+        raise TypeError("Input must be list or pandas.Series")
+    return set(s.sort_values().unique())
 
 
 def url_base_matches_domain(url: str, domain: str) -> bool:
@@ -60,6 +77,16 @@ def sorted_list_of_cleaned_urls(urls: list[str]) -> list[str]:
     :return: Sorted list of unique cleaned URLs
     """
     return sorted_list_of_unique_elements([cleaned_url(i) for i in urls])
+
+
+def sorted_set_of_cleaned_urls(urls: list[str]) -> set[str]:
+    """
+    Return a sorted set of unique cleaned URLs
+
+    :param urls: List of URLs to clean and sort
+    :return: Sorted set of unique cleaned URLs
+    """
+    return sorted_set_of_unique_elements([cleaned_url(i) for i in urls])
 
 
 def get_key_of_maximum_value(x: dict[Any, float | int]) -> Any:
